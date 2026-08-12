@@ -13,6 +13,12 @@ Create a token in Figma account settings and keep it private. Each user supplies
 
 ## Run with npx
 
+Until the package is published to the npm registry, run the public GitHub package directly:
+
+```text
+npx --yes --package=github:dgehriger/figma-mcp-proxy -- figma-mcp-proxy
+```
+
 Set `FIGMA_ACCESS_TOKEN` in the environment used by your MCP client, then configure the server:
 
 ```json
@@ -21,7 +27,12 @@ Set `FIGMA_ACCESS_TOKEN` in the environment used by your MCP client, then config
     "figma": {
       "type": "local",
       "command": "npx",
-      "args": ["--yes", "figma-mcp-proxy"],
+      "args": [
+        "--yes",
+        "--package=github:dgehriger/figma-mcp-proxy",
+        "--",
+        "figma-mcp-proxy"
+      ],
       "env": {
         "FIGMA_ACCESS_TOKEN": "${env:FIGMA_ACCESS_TOKEN}"
       }
