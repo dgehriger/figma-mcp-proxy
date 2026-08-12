@@ -52,6 +52,26 @@ For GitHub Copilot Desktop, the file is `%USERPROFILE%\\.copilot\\mcp-config.jso
 - `get_comments` — read file comments
 - `get_current_user` — verify the configured token
 
+## Agent guidance
+
+The server sends a generalized Figma inspection workflow in the MCP
+initialization instructions, so an agent does not need a separate Figma skill
+to use this proxy correctly. The workflow teaches the agent to:
+
+- request a direct design URL or file key and clarify the inspection goal;
+- discover pages with shallow `get_file` calls before expanding a node tree;
+- inspect targeted pages, sections, and frames with `get_file_nodes`;
+- identify concrete `FRAME` nodes before requesting context or images;
+- report node IDs, evidence, ordering, and access limitations; and
+- avoid requesting credentials through chat.
+
+Clients that support MCP prompts can invoke `figma_inspection_workflow` with a
+goal and optional file URL or node ID. The same guidance is available as the
+`figma://workflow/inspection` resource.
+
+The guidance is intentionally generic. It does not assume a particular Figma
+team, project naming scheme, browser session, or organization.
+
 ## Development
 
 ```text
