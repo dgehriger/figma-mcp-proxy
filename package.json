@@ -1,0 +1,27 @@
+{
+  "name": "figma-mcp-proxy",
+  "version": "0.1.0",
+  "description": "Read-only MCP compatibility proxy for the Figma REST API",
+  "type": "module",
+  "bin": {
+    "figma-mcp-proxy": "bin/figma-mcp-proxy.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check bin/figma-mcp-proxy.js && node --check src/server.js && node --check src/figma-api.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "zod": "^4.1.12"
+  },
+  "license": "MIT"
+}
